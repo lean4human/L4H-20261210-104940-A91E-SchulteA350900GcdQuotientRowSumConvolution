@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$",
+      "id": "positive-row-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le n$, the triangle entry is $T(n,k)=\\sum_{i=1}^{n}\\gcd(i,n)/\\gcd(\\gcd(i,k),n)$.",
+      "id": "triangle-and-row-sums",
+      "lean_fragment": "∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every quotient in this sum is an exact integer quotient, since $\\gcd(\\gcd(i,k),n)=\\gcd(\\gcd(i,n),k)$ divides $\\gcd(i,n)$.",
+      "id": "exact-gcd-quotient",
+      "lean_fragment": "Nat.gcd i n / Nat.gcd (Nat.gcd i k) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\varphi$ is Euler’s totient function. For each positive integer $m$, A002618 is $m\\varphi(m)$ and A057660 is $\\sum_{e\\mid m}e\\,\\varphi(e)$. The divisor sums range over positive divisors.",
+      "id": "totient-divisor-factors",
+      "lean_fragment": "∑ d ∈ n.divisors, d * Nat.totient d *\n        (∑ e ∈ (n / d).divisors, e * Nat.totient e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{i=1}^{n}\\sum_{k=1}^{n}\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}=\\sum_{d\\mid n}d\\,\\varphi(d)\\sum_{e\\mid n/d}e\\,\\varphi(e).$$",
+      "id": "full-convolution-equality",
+      "lean_fragment": "(∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,\n      Nat.gcd i n / Nat.gcd (Nat.gcd i k) n) =\n      ∑ d ∈ n.divisors, d * Nat.totient d *\n        (∑ e ∈ (n / d).divisors, e * Nat.totient e)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0dff3c4503d9486e63e7be19fcdf8bd3119cd775",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact convolution equality for every positive row index. It expands the triangle entries and both convolution factors into finite natural-number sums.",
+      "credit": "Werner Schulte is credited for the A350900 conjecture. The fixed dossier credits Seiichi Manyama for a later equivalent formula in A373059 revision 11. TrureTuring supplied the cited formal proof of the row-sum identity.",
+      "motivation": "The total of one gcd-quotient triangle row is expressed using the divisors of the row index and Euler’s totient.",
+      "statement": "Prove that for every positive integer $n$, the sum of the $n$th row of the A350900 triangle is the Dirichlet convolution of A002618 and A057660 at $n$. In full,\n\n$$\\sum_{i=1}^{n}\\sum_{k=1}^{n}\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}=\\sum_{d\\mid n}d\\,\\varphi(d)\\sum_{e\\mid n/d}e\\,\\varphi(e).$$",
+      "title": "Schulte’s OEIS A350900 conjecture on the Dirichlet convolution for gcd-quotient row sums"
+    },
+    "zh": {
+      "contribution": "目标对每个正整数行号写出精确的狄利克雷卷积等式，并把三角阵列元素和卷积因子展开为自然数上的有限求和。",
+      "credit": "A350900 的原猜想归于 Werner Schulte。固定档案记载 Seiichi Manyama 后来在 A373059 第 11 版给出等价公式。引用的整条行和恒等式形式化证明来自 TrureTuring。",
+      "motivation": "该猜想用行号的正除数和欧拉函数表示最大公约数商三角阵列的整行总和。",
+      "statement": "证明对每个正整数 $n$，A350900 三角阵列的第 $n$ 行的行和，等于 A002618 与 A057660 的狄利克雷卷积在 $n$ 处的值，即\n\n$$\\sum_{i=1}^{n}\\sum_{k=1}^{n}\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}=\\sum_{d\\mid n}d\\,\\varphi(d)\\sum_{e\\mid n/d}e\\,\\varphi(e).$$",
+      "title": "Schulte 的 OEIS A350900 最大公约数商行和的狄利克雷卷积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-104940-A91E-SchulteA350900GcdQuotientRowSumConvolution",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the two sums contain their single term 1 and the convolution likewise gives 1. The source starts there and the Lean positivity antecedent excludes n = 0.",
+    "correspondence": {
+      "conclusion": "The double gcd-quotient sum equals the positive-divisor convolution with A002618 evaluated at d and A057660 evaluated at the complementary divisor n/d.",
+      "correspondence": "The frozen target expands the row sum, exchanges the order of the two finite sums, preserves the exact quotient and replaces the sequence names with their totient expressions.",
+      "definitions": "The triangle entries and exact gcd quotient follow NAME. A002618(m) = m·φ(m), while A057660(m) is the sum of e·φ(e) over positive divisors e of m.",
+      "hypotheses": "Every positive integer n is represented by a natural variable with 0 < n. Both triangle indices run from 1 to n and the divisor variables are internally bound.",
+      "reviewer": "site-review-I2XqByl-3vG0r4gD0dhcFkUKxm3Ks9XnqFrSrRRWIQQ",
+      "scope": "This target covers the affirmative FORMULA identity for all positive row indices. COMMENTS separately gives the arbitrary-function convolution and its conditional multiplicativity assertion.",
+      "source_statement": "A350900 FORMULA (%F) conjectures equality of the row sums with the Dirichlet convolution of A002618 and A057660. NAME (%N) defines the triangle and COMMENTS (%C) identifies the identity-function specialization."
+    },
+    "dependencies": "The target imports Mathlib for interval sums, natural gcd, positive divisors and totient. Its single proof obligation is the stated equality. The separate pinned theorem supplies the proposed citation.",
+    "domains": "The row, column, running indices and all summands are natural numbers. The positive hypothesis on n ensures that the divisor variables belong to positive divisor sets.",
+    "nonvacuity": "The first row explicitly listed by A350900 witnesses the domain. For every positive n the closed intervals and divisor sums include 1.",
+    "preparer": "site-publication-0dff3c4503d9486e63e7be19fcdf8bd3119cd775",
+    "reviewer": "site-review-I2XqByl-3vG0r4gD0dhcFkUKxm3Ks9XnqFrSrRRWIQQ",
+    "source_sha256": "77ddff25d5bce430c01e05a5c47fd7f9aac56e3e46ee40a660db2ed8ef018740",
+    "target_digest": "836dcf3e9677705a1ff54effa1042d68517545c64603ebb2d4f0ea934e285583"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A350900, FORMULA (%F), “Conjecture: Row sums equal Dirichlet convolution of A002618 and A057660.” The NAME (%N) defines the triangle.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama recorded an equivalent row-sum formula in OEIS A373059 revision 11. The cited TrureTuring theorem proves the full A350900 FORMULA conjecture for every positive row index.",
+    "revision": "0dff3c4503d9486e63e7be19fcdf8bd3119cd775",
+    "sha256": "77ddff25d5bce430c01e05a5c47fd7f9aac56e3e46ee40a660db2ed8ef018740"
+  },
+  "source_digest": "77ddff25d5bce430c01e05a5c47fd7f9aac56e3e46ee40a660db2ed8ef018740",
+  "sources": {
+    "README.md": {
+      "sha256": "77ddff25d5bce430c01e05a5c47fd7f9aac56e3e46ee40a660db2ed8ef018740"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,\n      Nat.gcd i n / Nat.gcd (Nat.gcd i k) n) =\n      ∑ d ∈ n.divisors, d * Nat.totient d *\n        (∑ e ∈ (n / d).divisors, e * Nat.totient e)\n",
+    "state": "preparing",
+    "target_digest": "836dcf3e9677705a1ff54effa1042d68517545c64603ebb2d4f0ea934e285583"
+  },
+  "target_id": "proposition"
+}

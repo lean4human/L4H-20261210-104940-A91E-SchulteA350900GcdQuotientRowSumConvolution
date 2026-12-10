@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The row n = 1 is included by the strict lower bound. The index n = 0 has no corresponding source row and is excluded by the antecedent.",
+      "clause": "positive-row-index",
+      "conclusion": "For each admissible n the consequent is the full row-sum equality with the divisor convolution at that n.",
+      "definitions": "The source uses 1 ≤ k ≤ n for T(n,k), gives offset 1, and begins the example with row 1. The positive integers thereby identify the intended subset of ℕ.",
+      "dependencies": "The row convention follows A350900 NAME, OFFSET and EXAMPLE. Lean expresses it with a quantified natural number and the usual strict order.",
+      "hypotheses": "Positivity is the sole external hypothesis. The bounds on i, k, d and e are enforced by the finite sums.",
+      "nonvacuity": "The natural number 1 satisfies the hypothesis and the source explicitly lists its one-entry row.",
+      "quantifiers": "The statement ranges over every positive row index. Lean universally binds a natural n and conditions the equality on 0 < n.",
+      "scope_and_credit": "The universal row-index reading belongs to the A350900 FORMULA conjecture credited in the source to Werner Schulte.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the two intervals each contain only 1. The endpoint k = n is included, as the NAME range requires.",
+      "clause": "triangle-and-row-sums",
+      "conclusion": "The left side is the sum of all triangle entries in row n, with each ordered pair (i,k) occurring once.",
+      "definitions": "Adding the k-indexed triangle entries and exchanging the two finite sums gives precisely the two Finset.Icc 1 n sums with i outermost.",
+      "dependencies": "The source entry definition comes from A350900 NAME. Only addition over finite natural sums is needed to read the order of summation.",
+      "hypotheses": "Both indices are bounded by membership in the same closed integer interval and n is positive. The target requires no further index constraint.",
+      "nonvacuity": "Every positive n supplies the indices i = 1 and k = 1. The first source row makes the convention concrete.",
+      "quantifiers": "For each positive n and each k from 1 to n, NAME sums over i from 1 to n. The row sum takes every such k once.",
+      "scope_and_credit": "The frozen left side uses Schulte’s unweighted triangle. The A350900 COMMENTS identifies it as the identity-function specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = i = k = 1 the denominator is 1. At the included endpoint k = n the denominator equals the numerator, so the quotient is 1.",
+      "clause": "exact-gcd-quotient",
+      "conclusion": "The quotient has the same natural integer value in the source and the Lean summand, since division by the positive denominator has remainder zero.",
+      "definitions": "Associativity and commutativity give gcd(gcd(i,k),n) = gcd(gcd(i,n),k), which divides the numerator gcd(i,n).",
+      "dependencies": "The interpretation uses elementary gcd associativity, commutativity and divisibility. The target directly uses Nat.gcd and natural division.",
+      "hypotheses": "Positive i, k and n make the denominator positive. Its divisibility into the numerator follows from the gcd expression.",
+      "nonvacuity": "The first row supplies an actual summand, 1/1, and the positivity and divisibility argument applies to every row.",
+      "quantifiers": "For all pairs i and k in the row interval, the numerator and denominator are the gcd values in the NAME definition.",
+      "scope_and_credit": "The operand order is the one in Schulte’s A350900 NAME. Exactness explains the transcription and adds no hypothesis to the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cases d = 1 and d = n are included. At d = n the inner divisor set is {1}, with totient value φ(1) = 1.",
+      "clause": "totient-divisor-factors",
+      "conclusion": "Lines 9–10 expand the ordered Dirichlet convolution by multiplying d·φ(d) by the A057660 divisor sum evaluated at n/d.",
+      "definitions": "The first factor is A002618(d) = d·φ(d). The inner sum is A057660(n/d), in its positive-divisor form, with φ represented by Nat.totient.",
+      "dependencies": "The source links identify A002618 and A057660. In the linked sum m/gcd(m,k), the summand equals e exactly when k = (m/e)u with 1 ≤ u ≤ e and gcd(e,u) = 1. The φ(e) choices give the A057660 expression recorded in the archived dossier.",
+      "hypotheses": "Positivity of n makes every divisor d positive and the exact quotient n/d positive. Both divisor sets are the ordinary positive divisor sets.",
+      "nonvacuity": "The divisor 1 is available in both layers for every admissible row. At n = 1 the convolution reduces to 1.",
+      "quantifiers": "For each positive n the sum ranges over positive d dividing n and, for each such d, over positive e dividing n/d.",
+      "scope_and_credit": "The two factors are the sequences named in Schulte’s FORMULA. Manyama’s A373059 ratio formula is recorded as equivalent documentation in the dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 1 instance is 1 = 1, using the first source row and φ(1) = 1. The target has no row-zero obligation.",
+      "clause": "full-convolution-equality",
+      "conclusion": "The frozen row sum equals the stated Dirichlet convolution, in the affirmative equality direction of the FORMULA conjecture.",
+      "definitions": "The left side expands the sum of the original gcd-quotient triangle row. The right side expands the convolution of the two OEIS sequences with the usual totient.",
+      "dependencies": "The target uses Mathlib for closed intervals, natural gcd, divisors and totient. The proposed solution invokes the pinned TrureTuring result after unfolding its rowSum definition.",
+      "hypotheses": "The only external assumption is 0 < n. Exactness of the gcd and divisor quotients is guaranteed by positivity and the corresponding divisibility facts.",
+      "nonvacuity": "The first row already gives an admissible instance, and the same equation is required without any upper bound on the positive row index.",
+      "quantifiers": "The equality is asserted for every positive natural n. The two summation indices on the left and both divisor indices on the right are locally bound.",
+      "scope_and_credit": "Schulte is credited for the original FORMULA conjecture and TrureTuring for the fixed full positive proof. The arbitrary-function and conditional multiplicativity statements stay outside this obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f814dacd14c4b82a32db6221f446c2fd23c8caeda437267a0691ca14ac132b5",
+  "repository": "lean4human/L4H-20261210-104940-A91E-SchulteA350900GcdQuotientRowSumConvolution",
+  "reviewer_operation": "site-review-I2XqByl-3vG0r4gD0dhcFkUKxm3Ks9XnqFrSrRRWIQQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME entry and the FORMULA conjecture of OEIS A350900 jointly determine the triangle and the full requested equality. The positive offset and row example fix the domain, and COMMENTS explicitly identifies f(n) = n as the row-sum specialization. Expanding the two sequences and interchanging the finite sums preserves every quantified index and both sides of the equality. The broader arbitrary-function convolution and conditional multiplicativity are separate COMMENTS assertions.",
+  "source_digest": "77ddff25d5bce430c01e05a5c47fd7f9aac56e3e46ee40a660db2ed8ef018740",
+  "target_id": "proposition"
+}
