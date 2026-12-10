@@ -24,6 +24,30 @@
           "value": "该恒等式用欧拉函数和行号的正除数表示最大公约数商三角阵列的行和。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the two sums contain their single term 1 and the convolution likewise gives 1. The source starts there and the Lean positivity antecedent excludes n = 0.",
+        "correspondence": {
+          "conclusion": "The double gcd-quotient sum equals the positive-divisor convolution with A002618 evaluated at d and A057660 evaluated at the complementary divisor n/d.",
+          "correspondence": "The frozen target expands the row sum, exchanges the order of the two finite sums, preserves the exact quotient and replaces the sequence names with their totient expressions.",
+          "definitions": "The triangle entries and exact gcd quotient follow NAME. A002618(m) = m·φ(m), while A057660(m) is the sum of e·φ(e) over positive divisors e of m.",
+          "hypotheses": "Every positive integer n is represented by a natural variable with 0 < n. Both triangle indices run from 1 to n and the divisor variables are internally bound.",
+          "reviewer": "site-review-I2XqByl-3vG0r4gD0dhcFkUKxm3Ks9XnqFrSrRRWIQQ",
+          "scope": "This target covers the affirmative FORMULA identity for all positive row indices. COMMENTS separately gives the arbitrary-function convolution and its conditional multiplicativity assertion.",
+          "source_statement": "A350900 FORMULA (%F) conjectures equality of the row sums with the Dirichlet convolution of A002618 and A057660. NAME (%N) defines the triangle and COMMENTS (%C) identifies the identity-function specialization."
+        },
+        "dependencies": "The target imports Mathlib for interval sums, natural gcd, positive divisors and totient. Its single proof obligation is the stated equality. The separate pinned theorem supplies the proposed citation.",
+        "domains": "The row, column, running indices and all summands are natural numbers. The positive hypothesis on n ensures that the divisor variables belong to positive divisor sets.",
+        "evidence": {
+          "audit_sha256": "2d8e801725adeea7dd0b4bfc5e00949c490f111dddbdedda184a619f54283743",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f814dacd14c4b82a32db6221f446c2fd23c8caeda437267a0691ca14ac132b5"
+        },
+        "nonvacuity": "The first row explicitly listed by A350900 witnesses the domain. For every positive n the closed intervals and divisor sums include 1.",
+        "preparer": "site-publication-0dff3c4503d9486e63e7be19fcdf8bd3119cd775",
+        "reviewer": "site-review-I2XqByl-3vG0r4gD0dhcFkUKxm3Ks9XnqFrSrRRWIQQ",
+        "source_sha256": "77ddff25d5bce430c01e05a5c47fd7f9aac56e3e46ee40a660db2ed8ef018740",
+        "target_digest": "836dcf3e9677705a1ff54effa1042d68517545c64603ebb2d4f0ea934e285583"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "0dff3c4503d9486e63e7be19fcdf8bd3119cd775",
         "sha256": "77ddff25d5bce430c01e05a5c47fd7f9aac56e3e46ee40a660db2ed8ef018740"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "836dcf3e9677705a1ff54effa1042d68517545c64603ebb2d4f0ea934e285583"
     }
   }
